@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>양식조리기능사 필기 모의고사</title>
-<meta name="claude:search" content="양식조리기능사 필기시험을 대비한 CBT 방식 모의고사 5회분(회차당 60문항, 60분). 실제 시험처럼 타이머와 답안표기란으로 풀고, 제출하면 점수·합격 여부·과목별 정답률과 해설을 확인한다. 연습 모드에서는 문제마다 바로 채점되고, 틀린 문제만 다시 풀 수 있다. 조리기능사 기출 복원 문제집, CBT 체험 화면과 비슷하다.">
+<meta name="claude:search" content="양식조리기능사 필기시험을 대비한 CBT 방식 모의고사 5회분(회차당 60문항, 60분). 실제 시험처럼 타이머와 답안표기란으로 풀고, 제출하면 점수·합격 여부·과목별 정답률과 해설을 확인한다. 연습 모드에서는 문제마다 바로 채점되고, 틀린 문제만 다시 풀 수 있다. 회차별 해설지는 초보자용 쉬운 설명, 보기 풀이, 암기 요령과 기초 용어 정리를 담았다. 조리기능사 기출 복원 문제집, CBT 체험 화면과 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -132,6 +132,28 @@ ul.tips li{margin:4px 0}
 .rev li.ok{background:var(--okbg);font-weight:500}
 .rev li.no{background:var(--nobg);text-decoration:line-through}
 .rev .e{font-size:14px;color:var(--mut);margin:0}
+.xp{display:grid;gap:10px;margin-top:4px}
+.xp div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;font-size:15px;line-height:1.6}
+.xp dt,.xp .k{font-weight:700;font-size:13px;padding-top:2px}
+.xp .k.a{color:var(--redd)}.xp .k.b{color:var(--mut)}.xp .k.c{color:var(--ok)}.xp .k.d{color:var(--mut)}
+.xp .tip{background:var(--okbg);border-radius:8px;padding:6px 10px}
+.ansline{font-weight:700;margin:2px 0 10px;font-size:15px}
+.ansline b{color:var(--ok)}
+.soltabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.soltabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:6px 18px}
+.soltabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gloss{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:4px 18px;margin-bottom:22px}
+.gloss summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.gloss dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 22px;margin:0 0 16px}
+.gloss dl div{background:var(--card);border-radius:10px;padding:10px 14px}
+.gloss dt{font-weight:700}.gloss dd{margin:2px 0 0;font-size:15px;color:var(--mut)}
+.sol .item{border-top:1px solid var(--line);padding:20px 0}
+.sol h4{margin:0 0 8px;font-size:17px;font-weight:500;line-height:1.5}
+.sol h4 span{color:var(--red);font-weight:700;margin-right:6px}
+.sol .sbj{font-size:13px;color:var(--mut);margin-bottom:4px}
+.sol ol{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.sol li{padding:4px 10px;border-radius:6px}.sol li.ok{background:var(--okbg);font-weight:500}
+.search{width:100%;max-width:420px;min-height:44px;font:inherit;font-size:16px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .hide{display:none!important}
 dialog{border:0;border-radius:14px;padding:24px;max-width:min(92vw,420px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
@@ -141,6 +163,7 @@ dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-block:20px}
 @media(max-width:900px){.exam{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}.res{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.sheet{transform:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.tinfo .hm{display:none}}
+@media(max-width:600px){.xp div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:480px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.opt{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -204,6 +227,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
           <li>방식: 상시 CBT, 제출 즉시 합격 여부 확인</li>
           <li>단축키: 숫자 1~4 답 선택, ←/→ 이전·다음 문제</li>
           <li>보기 순서는 회차마다 고정되어 다시 풀어도 같은 순서로 나옵니다</li>
+          <li>각 회차의 <b>해설지</b> 버튼으로 시험 없이 바로 해설만 볼 수 있습니다</li>
         </ul>
       </div>
     </div>
@@ -241,6 +265,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
   </div>
 </div></main>
 
+<main id="vSol" class="hide"><div class="wrap sol" style="padding-block:28px">
+  <h2>해설지</h2>
+  <p class="sub" style="margin:0">처음 공부하는 사람 기준으로 문항마다 '쉽게 말하면 → 보기 풀이 → 외우는 법 → 핵심 정리' 순서로 풀었습니다. 시험 전에 읽어도, 푼 뒤에 채점용으로 봐도 됩니다.</p>
+  <div class="soltabs" id="solTabs" role="group" aria-label="회차"></div>
+  <details class="gloss" id="gloss"><summary>처음이라면 먼저 읽기: 자주 나오는 용어 25개</summary><dl id="glossList"></dl></details>
+  <input class="search" id="solQ" type="search" placeholder="해설지에서 찾기 (예: 루, 보툴리누스, 폐기율)" aria-label="해설지 검색">
+  <div id="solList" style="margin-top:8px"></div>
+</div></main>
+
 <footer><div class="wrap">기록은 이 브라우저에만 저장됩니다. 문항은 기출 유형을 바탕으로 재구성한 학습용 자료입니다.</div></footer>
 
 <dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgP" style="margin:0"></p><div class="acts"><button class="btn" id="dlgNo">계속 풀기</button><button class="btn pri" id="dlgYes">제출하기</button></div></dialog>
@@ -250,12 +283,18 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 <script src="r3.js"></script>
 <script src="r4.js"></script>
 <script src="r5.js"></script>
+<script src="e1.js"></script>
+<script src="e2.js"></script>
+<script src="e3.js"></script>
+<script src="e4.js"></script>
+<script src="e5.js"></script>
 <script>
 {
 const SUBJ={"위생":"음식 위생관리","안전":"음식 안전관리","재료":"음식 재료관리","구매":"음식 구매관리","기초":"양식 기초조리실무","양식":"양식 조리(스톡·소스·수프·샐러드·조식·육류·파스타)"};
 const SHORT={"위생":"위생관리","안전":"안전관리","재료":"재료관리","구매":"구매관리","기초":"기초조리실무","양식":"양식 조리"};
 const KEY='ysk-cbt-v1', LIMIT=3600;
 const $=id=>document.getElementById(id);
+const XP=q=>`<div class="xp">${q.b?`<div><span class="k a">쉽게 말하면</span><span>${esc(q.b[0])}</span></div><div><span class="k b">보기 풀이</span><span>${esc(q.b[1])}</span></div>${q.b[2]?`<div><span class="k c">외우는 법</span><span class="tip">${esc(q.b[2])}</span></div>`:''}`:''}<div><span class="k d">핵심 정리</span><span>${esc(q.e)}</span></div></div>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // deterministic option shuffle per question
@@ -263,7 +302,7 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 const ROUNDS=(window.R||[]).map((r,ri)=>r.map((q,qi)=>{
   const r2=rng(ri*1000+qi+7),idx=[0,1,2,3];
   for(let i=3;i>0;i--){const j=Math.floor(r2()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
-  return{s:q[0],q:q[1],o:idx.map(i=>q[2+i]),a:idx.indexOf(q[6]-1),e:q[7]};
+  return{s:q[0],q:q[1],o:idx.map(i=>q[2+i]),a:idx.indexOf(q[6]-1),e:q[7],b:((window.E||[])[ri]||[])[qi]};
 }));
 
 let store={hist:{},cur:null,mode:'exam'};
@@ -273,7 +312,7 @@ window.claude?.hot?.snapshot?.(()=>store);
 
 let S=null, tick=null, revFilter='wrong';
 
-function show(v){for(const id of['vHome','vExam','vRes'])$(id).classList.toggle('hide',id!==v);$('tinfo').classList.toggle('hide',v!=='vExam');window.scrollTo(0,0)}
+function show(v){for(const id of['vHome','vExam','vRes','vSol'])$(id).classList.toggle('hide',id!==v);$('tinfo').classList.toggle('hide',v!=='vExam');window.scrollTo(0,0)}
 
 function home(){
   stopTimer();
@@ -288,7 +327,7 @@ function home(){
     return`<div class="rd"><h3>제${i+1}회</h3><div class="st">${st}</div><div class="acts">
       ${going?`<button class="btn pri" data-go="${i}" data-resume="1">이어 풀기</button><button class="btn" data-go="${i}">새로 시작</button>`
       :`<button class="btn pri" data-go="${i}">시작하기</button>`}
-      ${last&&!going?`<button class="btn" data-wrong="${i}">오답만</button>`:''}</div></div>`}).join('');
+      ${last&&!going?`<button class="btn" data-wrong="${i}">오답만</button>`:''}<button class="btn" data-sol="${i}">해설지</button></div></div>`}).join('');
   show('vHome');
 }
 
@@ -319,7 +358,7 @@ function renderQ(){
       let c=my===k?'on':'';
       if(graded){c=k===q.a?'ok':(my===k?'no':'')}
       return`<button class="opt ${c}" data-k="${k}" ${graded?'disabled':''} aria-pressed="${my===k}"><em>${k+1}</em><span>${esc(o)}</span></button>`}).join('')}</div>
-    ${graded?`<div class="exp"><b style="color:var(${my===q.a?'--ok':'--redd'})">${my===q.a?'정답입니다':'오답입니다 · 정답 '+(q.a+1)+'번'}</b>${esc(q.e)}</div>`:''}
+    ${graded?`<div class="exp"><b style="color:var(${my===q.a?'--ok':'--redd'})">${my===q.a?'정답입니다':'오답입니다 · 정답 '+(q.a+1)+'번'}</b>${XP(q)}</div>`:''}
     <div class="nav"><button class="btn" id="prev" ${S.i===0?'disabled':''}>← 이전</button>
       <button class="btn" id="flag">${S.flag[S.i]?'다시 볼 문제 해제':'다시 볼 문제 표시'}</button>
       <span class="sp"></span>
@@ -372,7 +411,7 @@ function renderRes(L){
     <p>${L.n}문항 중 ${L.correct}문항 정답${L.mode==='exam'?` · 풀이 시간 ${Math.floor(L.used/60)}분 ${L.used%60}초`:''}</p>
     <div class="acts"><button class="btn" data-again="1">다시 풀기</button>
     ${L.correct<L.n?'<button class="btn ghost" data-retry="1">틀린 문제만 다시</button>':''}
-    <button class="btn ghost" data-home="1">회차 목록</button></div>`;
+    <button class="btn ghost" data-sol="${L.r}">해설지</button><button class="btn ghost" data-home="1">회차 목록</button></div>`;
   const by={};L.res.forEach(x=>{const s=R[x.qi].s;by[s]=by[s]||[0,0];by[s][1]++;if(x.ok)by[s][0]++});
   $('subBars').innerHTML=Object.keys(SHORT).filter(k=>by[k]).map(k=>{const p=Math.round(by[k][0]/by[k][1]*100);
     return`<div class="bar"><span>${SHORT[k]}</span><span class="t"><i class="${p>=60?'g':''}" style="width:${p}%"></i></span><b>${by[k][0]}/${by[k][1]}</b></div>`}).join('');
@@ -388,8 +427,52 @@ function drawRev(L){
     return`<div class="item"><h4><span class="${x.ok?'o':'x'}">${x.qi+1}. ${x.ok?'O':'X'}</span>${esc(q.q)}</h4>
     <ol>${q.o.map((o,k)=>`<li class="${k===q.a?'ok':(k===x.my?'no':'')}">${k+1}. ${esc(o)}${k===q.a?' (정답)':''}${k===x.my&&k!==q.a?' (내 답)':''}</li>`).join('')}</ol>
     ${x.my==null?'<p class="e" style="color:var(--redd)">답을 표기하지 않았습니다.</p>':''}
-    <p class="e">${esc(q.e)}</p></div>`}).join(''):'<p class="sub" style="padding-top:12px">틀린 문제가 없습니다. 전부 맞혔어요.</p>';
+    ${XP(q)}</div>`}).join(''):'<p class="sub" style="padding-top:12px">틀린 문제가 없습니다. 전부 맞혔어요.</p>';
 }
+
+const GLOSS=[
+["감염형 / 독소형 식중독","감염형은 세균 자체를 먹어 몸속에서 탈이 나는 것(살모넬라, 장염비브리오). 독소형은 세균이 음식에 미리 만든 독을 먹어 탈이 나는 것(포도상구균, 보툴리누스)."],
+["잠복기","병균이 몸에 들어온 뒤 증상이 나타날 때까지 걸리는 시간."],
+["경구감염병","입으로 들어와 걸리는 전염병. 장티푸스, 콜레라, 이질 등."],
+["인수공통감염병","사람과 동물이 함께 걸리는 병. 탄저, 결핵, 브루셀라증 등."],
+["중간숙주","기생충이 사람에게 오기 전에 거쳐 가는 생물. 예: 간흡충은 왜우렁이 → 민물고기."],
+["보존료 / 산화방지제","보존료는 미생물이 자라지 못하게 막는 첨가물(방부제), 산화방지제는 기름이 공기와 만나 상하는 것을 막는 첨가물."],
+["멸균 / 소독 / 방부","멸균은 모든 미생물을 죽이는 것, 소독은 병원균만 죽이는 것, 방부는 자라지 못하게 막는 것."],
+["HACCP(해썹)","식품을 만드는 모든 단계에서 위험한 곳을 미리 찾아 관리하는 위생 관리 제도."],
+["수분활성도(Aw)","미생물이 쓸 수 있는 물이 얼마나 있는지를 0~1로 나타낸 값. 낮을수록 잘 안 상한다."],
+["호화 / 노화","호화는 생쌀이 물과 열로 밥이 되는 것, 노화는 밥이 식어 다시 딱딱해지는 것."],
+["유화 (O/W, W/O)","물과 기름이 섞여 있는 상태. 물 속에 기름이면 O/W(우유, 마요네즈), 기름 속에 물이면 W/O(버터, 마가린)."],
+["갈변","음식이 갈색으로 변하는 현상. 효소 때문이면 효소적 갈변(사과, 감자), 열 때문이면 비효소적 갈변(캐러멜, 고기 굽기)."],
+["발연점","기름을 가열할 때 푸른 연기가 나기 시작하는 온도. 높을수록 튀김에 좋다."],
+["정미량 / 폐기율","정미량은 손질 후 실제로 먹는 양, 폐기율은 손질하며 버리는 비율."],
+["원가 계단","직접원가 → (+제조간접비) 제조원가 → (+판매관리비) 총원가 → (+이익) 판매가."],
+["습열 / 건열 조리","물·수증기로 익히면 습열(삶기, 찌기, 포칭), 기름·공기·불로 익히면 건열(굽기, 볶기, 튀기기)."],
+["시머링 / 블랜칭","시머링은 작은 기포가 보글보글 올라오게 은근히 끓이기. 블랜칭은 끓는 물에 살짝 데쳐 바로 찬물에 식히기."],
+["스톡 / 부용 / 콘소메","스톡은 뼈와 채소로 우린 기본 육수, 부용은 고기로 우린 맑은 육수, 콘소메는 그것을 아주 맑게 거른 수프."],
+["미르포아","양파 2 : 당근 1 : 셀러리 1로 썬 향 채소. 스톡과 소스에 향을 낸다."],
+["부케가르니","파슬리 줄기, 타임, 월계수잎 등을 실로 묶은 허브 다발."],
+["루(roux)","버터와 밀가루를 같은 양으로 볶은 것. 소스를 걸쭉하게 만든다. 볶은 정도에 따라 화이트·블론드·브라운."],
+["5대 모체소스","다른 소스의 기본이 되는 다섯 소스: 베샤멜, 벨루테, 에스파뇰(브라운), 토마토, 홀랜다이즈."],
+["농후제","소스·수프를 걸쭉하게 만드는 재료. 루, 뵈르 마니에(버터+밀가루 생반죽), 리에종(노른자+크림), 전분."],
+["가니쉬","요리의 색과 맛을 살리는 곁들임 장식. 먹을 수 있는 재료로 만든다."],
+["알 덴테","파스타를 씹었을 때 가운데 심이 살짝 느껴질 정도로 삶은 상태."]];
+$('glossList').innerHTML=GLOSS.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('');
+let solR=0;
+function sol(r){
+  solR=r;stopTimer();
+  $('solTabs').innerHTML=ROUNDS.map((_,i)=>`<button data-sol="${i}" aria-pressed="${i===r}">제${i+1}회</button>`).join('');
+  drawSol();show('vSol');
+}
+function drawSol(){
+  const k=$('solQ').value.trim().toLowerCase();
+  const R=ROUNDS[solR];
+  const rows=R.map((q,i)=>({q,i})).filter(({q})=>!k||[q.q,...q.o,q.e,...(q.b||[])].join(' ').toLowerCase().includes(k));
+  $('solList').innerHTML=rows.length?rows.map(({q,i})=>`<div class="item"><div class="sbj">${esc(SUBJ[q.s])}</div>
+    <h4><span>${i+1}.</span>${esc(q.q)}</h4>
+    <ol>${q.o.map((o,j)=>`<li class="${j===q.a?'ok':''}">${j+1}. ${esc(o)}${j===q.a?' (정답)':''}</li>`).join('')}</ol>
+    <p class="ansline">정답 <b>${q.a+1}번</b></p>${XP(q)}</div>`).join(''):'<p class="sub" style="padding-top:12px">찾는 내용이 이 회차에 없습니다. 다른 회차를 눌러 보세요.</p>';
+}
+$('solQ').addEventListener('input',drawSol);
 
 // distribution bars on home
 const cnt={};ROUNDS[0]&&ROUNDS[0].forEach(q=>cnt[q.s]=(cnt[q.s]||0)+1);
@@ -407,6 +490,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.again){const L=store.last;start(L.r,L.retry?{only:L.res.map(x=>x.qi)}:{});return}
   if(t.dataset.retry){const L=store.last;start(L.r,{only:L.res.filter(x=>!x.ok).map(x=>x.qi)});return}
   if(t.dataset.home){home();return}
+  if(t.dataset.sol!=null){if(S&&!$('vExam').classList.contains('hide'))save();sol(+t.dataset.sol);return}
   switch(t.id){
     case'home':if(S&&!$('vExam').classList.contains('hide')){save()}S=null;home();break;
     case'prev':go(S.i-1);break;
